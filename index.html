@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>كلمات حب 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to bottom, #ffafbd, #ffc3a0);
+  font-family: 'Cairo', sans-serif;
+  color: #fff;
+  overflow: hidden;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1 {
+  font-size: 50px;
+  color: #ff2d95;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 22px;
+  margin-bottom: 40px;
+}
+
+.loveMessage {
+  position: absolute;
+font-size: 40px;
+  font-weight: bold;
+  color: #ff2d95;
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@keyframes float {
+  0% {transform: translateY(0) scale(1); opacity:1;}
+  100% {transform: translateY(-80px) scale(1.2); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<h1>دندونتي 💗</h1>
+<p> المسي اي مكان ياروحي💖</p>
+
+<script>
+const words = ["بحبك يادندونه ", "بعشقك", "بموت عليكي", "غرامك", "أعشقك", "أحبك بجنون"," اعشقكك"];
+
+// كل ضغطة/لمسة في أي مكان بالصفحة
+document.body.addEventListener('click', (e) => {
+  const word = words[Math.floor(Math.random() * words.length)];
+
+  const msg = document.createElement('div');
+  msg.className = 'loveMessage';
+  msg.style.left = (e.clientX - 50) + 'px'; // تقريب مكان النص على الأصبع
+  msg.style.top = (e.clientY - 30) + 'px';
+  msg.innerHTML = word + " 💗💖";
+  
+  document.body.appendChild(msg);
+
+  msg.style.opacity = 1;
+  msg.style.transition = "opacity 0.3s";
+
+  // تتحرك لأعلى مع اختفاء تدريجي
+  msg.animate([
+{ transform: 'translateY(0)', opacity: 1 },
+    { transform: 'translateY(-60px)', opacity: 0 }
+  ], { duration: 1000 });
+
+  setTimeout(() => { msg.remove(); }, 1000);
+});
+</script>
+
+</body>
+</html>
